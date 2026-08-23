@@ -1,0 +1,2421 @@
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0b0b0b;
+    color: #ffffff;
+    line-height: 1.6;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+/* ==============================
+   CABEÇALHO
+============================== */
+.cabecalho {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #050505;
+    border-bottom: 1px solid #252525;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+/* LOGO */
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+.logo-area img {
+    width: 95px;
+    height: auto;
+}
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+.menu a {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    position: relative;
+    transition: 0.3s;
+}
+.menu a:hover {
+    color: #e3262e;
+}
+.menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -8px;
+    background-color: #e3262e;
+    transition: 0.3s;
+}
+.menu a:hover::after,
+.menu a.ativo::after {
+    width: 100%;
+}
+.menu a.ativo {
+    color: #e3262e;
+}
+/* ==============================
+   INÍCIO / BANNER
+============================== */
+.inicio {
+    min-height: 650px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    background:
+        linear-gradient(
+            90deg,
+            #080808 0%,
+            #0d0d0d 55%,
+            #151515 100%
+        );
+}
+
+/* TEXTO */
+.inicio-texto {
+    max-width: 600px;
+}
+.subtitulo {
+    color: #e3262e;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+.inicio h1 {
+    font-size: 62px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+.inicio h1 span {
+    color: #e3262e;
+}
+.descricao {
+    color: #cfcfcf;
+    font-size: 17px;
+    max-width: 520px;
+    margin-bottom: 35px;
+}
+
+/* BOTÕES */
+.botoes {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.botao {
+    display: inline-block;
+    padding: 14px 27px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+.botao.vermelho {
+    background-color: #e3262e;
+    color: #ffffff;
+}
+.botao.vermelho:hover {
+    background-color: #b91d24;
+    transform: translateY(-3px);
+}
+.botao.branco {
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+.botao.branco:hover {
+    background-color: #ffffff;
+    color: #111111;
+    transform: translateY(-3px);
+}
+
+/* IMAGEM DO BANNER */
+.inicio-imagem {
+    height: 500px;
+    overflow: hidden;
+    border-radius: 5px;
+    position: relative;
+}
+.inicio-imagem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.2),
+        rgba(227, 38, 46, 0.05)
+    );
+}
+.inicio-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+.inicio-imagem:hover img {
+    transform: scale(1.05);
+}
+/* ==============================
+   SOBRE
+============================== */
+.sobre {
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    background-color: #111111;
+}
+.sobre-imagem {
+    height: 450px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+.sobre-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.sobre-texto {
+    max-width: 560px;
+}
+.sobre-texto h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+.sobre-texto p {
+    color: #c7c7c7;
+    margin-bottom: 18px;
+}
+/* ==============================
+   SERVIÇOS
+============================== */
+.servicos {
+    padding: 100px 7%;
+    background-color: #080808;
+}
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.titulo-secao h2 {
+    font-size: 42px;
+    text-transform: uppercase;
+}
+/* CARDS */
+.cards-servicos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.card-servico {
+    background-color: #151515;
+    border: 1px solid #292929;
+    padding: 35px 25px;
+    min-height: 280px;
+    transition: 0.3s;
+}
+.card-servico:hover {
+    border-color: #e3262e;
+    transform: translateY(-8px);
+}
+.icone {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+.card-servico h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+.card-servico p {
+    color: #bdbdbd;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.card-servico a {
+    color: #e3262e;
+    font-weight: bold;
+    font-size: 14px;
+}
+/* ==============================
+   DESTAQUE
+============================== */
+.destaque {
+    padding: 100px 7%;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.82),
+            rgba(0, 0, 0, 0.82)
+        ),
+        url("barbearia.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.destaque h2 {
+    font-size: 45px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+.destaque p:not(.subtitulo) {
+    color: #cfcfcf;
+    margin-bottom: 30px;
+}
+/* ==============================
+   RODAPÉ
+============================== */
+.rodape {
+    background-color: #050505;
+    border-top: 1px solid #252525;
+    padding: 60px 7%;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 50px;
+}
+.rodape-logo img {
+    width: 90px;
+    margin-bottom: 15px;
+}
+.rodape p {
+    color: #a9a9a9;
+    font-size: 14px;
+}
+.rodape h3 {
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+.rodape-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.rodape-links a {
+    color: #a9a9a9;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.rodape-links a:hover {
+    color: #e3262e;
+}
+.rodape-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+@media (max-width: 1000px) {
+    .inicio,
+    .sobre {
+        grid-template-columns: 1fr;
+    }
+    .inicio h1 {
+        font-size: 50px;
+    }
+    .cards-servicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .rodape {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 650px) {
+    .cabecalho {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px 5%;
+    }
+    .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .menu a {
+        font-size: 13px;
+    }
+    .inicio {
+        padding: 60px 5%;
+    }
+
+    .inicio h1 {
+        font-size: 40px;
+    }
+    .inicio-imagem {
+        height: 350px;
+    }
+    .sobre,
+    .servicos {
+        padding: 70px 5%;
+    }
+    .sobre-texto h2,
+    .titulo-secao h2 {
+        font-size: 32px;
+    }
+    .cards-servicos {
+        grid-template-columns: 1fr;
+    }
+    .rodape {
+        grid-template-columns: 1fr;
+        padding: 50px 5%;
+    }
+}
+/* ==============================
+   PÁGINA DE CORTES
+============================== */
+.pagina-topo {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+.pagina-topo h1 {
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.pagina-topo h1 span {
+    color: #e3262e;
+}
+.pagina-topo > p:last-child {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #bdbdbd;
+    font-size: 16px;
+}
+/* ==============================
+   LISTA DE CORTES
+============================== */
+.lista-cortes {
+    padding: 90px 7%;
+    background-color: #111111;
+}
+.lista-cortes.infantil {
+    background-color: #080808;
+}
+.lista-cortes .titulo-secao {
+    margin-bottom: 45px;
+}
+.lista-cortes .titulo-secao h2 {
+    font-size: 40px;
+    text-transform: uppercase;
+}
+.texto-centro {
+    max-width: 600px;
+    margin: 15px auto 0;
+    color: #aaa;
+}
+/* ==============================
+   CARDS DOS CORTES
+============================== */
+
+.cards-cortes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+.card-corte {
+    background-color: #181818;
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: 0.3s;
+}
+.card-corte:hover {
+    transform: translateY(-8px);
+    border-color: #e3262e;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+/* IMAGEM */
+.imagem-corte {
+    width: 100%;
+    height: 310px;
+    overflow: hidden;
+    background-color: #222;
+}
+.imagem-corte img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.card-corte:hover .imagem-corte img {
+    transform: scale(1.06);
+}
+/* INFORMAÇÕES */
+
+.informacao-corte {
+    padding: 25px;
+}
+.informacao-corte h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.informacao-corte p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.preco {
+    display: block;
+    color: #e3262e;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* ==============================
+   CHAMADA PARA AGENDAMENTO
+============================== */
+.chamada-agendamento {
+    padding: 100px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-top: 1px solid #252525;
+}
+.chamada-agendamento h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+.chamada-agendamento p:not(.subtitulo) {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   RESPONSIVIDADE DOS CORTES
+============================== */
+@media (max-width: 1100px) {
+
+    .cards-cortes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+@media (max-width: 650px) {
+    .pagina-topo {
+        padding: 70px 5%;
+    }
+    .pagina-topo h1 {
+        font-size: 40px;
+    }
+    .lista-cortes {
+        padding: 70px 5%;
+    }
+    .lista-cortes .titulo-secao h2 {
+        font-size: 32px;
+    }
+    .cards-cortes {
+        grid-template-columns: 1fr;
+    }
+    .imagem-corte {
+        height: 350px;
+    }
+    .chamada-agendamento {
+        padding: 70px 5%;
+    }
+    .chamada-agendamento h2 {
+        font-size: 32px;
+    }
+}
+/* ==============================
+   PÁGINA DE AGENDAMENTO
+============================== */
+.agendamento-topo {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+
+.agendamento-topo h1 {
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.agendamento-topo h1 span {
+    color: #e3262e;
+}
+
+.agendamento-topo > p:last-child {
+    color: #bdbdbd;
+    font-size: 16px;
+}
+
+/* ==============================
+   ÁREA PRINCIPAL
+============================== */
+.area-agendamento {
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+    background-color: #111111;
+}
+/* ==============================
+   INFORMAÇÕES
+============================== */
+.informacoes-agendamento {
+    max-width: 480px;
+}
+
+.informacoes-agendamento h2 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.informacoes-agendamento > p:not(.subtitulo) {
+    color: #bdbdbd;
+    margin-bottom: 35px;
+}
+
+.dados-barbearia {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.dado {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    background-color: #181818;
+    border-left: 3px solid #e3262e;
+}
+
+.dado > span {
+    font-size: 23px;
+}
+
+.dado strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.dado p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ==============================
+   FORMULÁRIO
+============================= */
+
+.formulario-container {
+    background-color: #181818;
+    padding: 40px;
+    border: 1px solid #292929;
+}
+
+#formAgendamento {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background-color: #0d0d0d;
+    border: 1px solid #333333;
+    color: #ffffff;
+    border-radius: 3px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #777777;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #e3262e;
+}
+
+.campo select {
+    cursor: pointer;
+}
+.campo select option {
+    background-color: #111111;
+    color: #ffffff;
+}
+.campo textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+.linha-formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.botao-formulario {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 5px;
+}
+/* ==============================
+   MENSAGEM DE AGENDAMENTO
+============================== */
+.mensagem-agendamento {
+    display: none;
+    margin-top: 25px;
+    padding: 18px;
+    background-color: #102415;
+    border-left: 4px solid #36b957;
+    color: #d8ffe1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mensagem-agendamento.ativa {
+    display: block;
+}
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+@media (max-width: 900px) {
+    .area-agendamento {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .informacoes-agendamento {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .agendamento-topo {
+        padding: 70px 5%;
+    }
+    .agendamento-topo h1 {
+        font-size: 40px;
+    }
+    .area-agendamento {
+        padding: 70px 5%;
+    }
+    .informacoes-agendamento h2 {
+        font-size: 34px;
+    }
+    .formulario-container {
+        padding: 25px 20px;
+    }
+    .linha-formulario {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==============================
+   PÁGINA DE PLANOS
+============================== */
+.planos-topo {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+
+.planos-topo h1 {
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.planos-topo h1 span {
+    color: #e3262e;
+}
+
+.planos-topo > p:last-child {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #bdbdbd;
+}
+/* ==============================
+   CARDS DOS PLANOS
+============================== */
+.planos {
+    padding: 100px 7%;
+    background-color: #111111;
+}
+.cards-planos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.card-plano {
+    position: relative;
+    padding: 40px 30px;
+    background-color: #181818;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.card-plano:hover {
+    transform: translateY(-8px);
+    border-color: #e3262e;
+}
+
+.destaque-plano {
+    border-color: #e3262e;
+    transform: translateY(-10px);
+}
+
+.destaque-plano:hover {
+    transform: translateY(-15px);
+}
+.nome-plano {
+    color: #e3262e;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.card-plano h3 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card-plano h3 span {
+    color: #999999;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.descricao-plano {
+    color: #aaa;
+    font-size: 14px;
+    min-height: 45px;
+    margin-bottom: 25px;
+}
+
+.card-plano ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+.card-plano li {
+    color: #d0d0d0;
+    padding: 9px 0;
+    border-bottom: 1px solid #292929;
+    font-size: 14px;
+}
+.card-plano .botao {
+    width: 100%;
+    text-align: center;
+}
+.etiqueta {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 8px 13px;
+    background-color: #e3262e;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+/* ==============================
+   BENEFÍCIOS DOS PLANOS
+============================== */
+
+.beneficios-planos {
+    padding: 100px 7%;
+    background-color: #080808;
+}
+
+.cards-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card-beneficio {
+    padding: 30px 25px;
+    background-color: #151515;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.card-beneficio:hover {
+    border-color: #e3262e;
+    transform: translateY(-7px);
+}
+
+.card-beneficio .icone {
+    margin-bottom: 18px;
+}
+
+.card-beneficio h3 {
+    margin-bottom: 10px;
+}
+
+.card-beneficio p {
+    color: #aaa;
+    font-size: 14px;
+}
+/* ==============================
+   CTA
+============================== */
+.planos-cta {
+    padding: 100px 7%;
+    text-align: center;
+    background-color: #111111;
+}
+.planos-cta h2 {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-size: 45px;
+}
+
+.planos-cta p:not(.subtitulo) {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+@media (max-width: 1000px) {
+    .cards-planos {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+    .destaque-plano {
+        transform: none;
+    }
+    .destaque-plano:hover {
+        transform: translateY(-8px);
+    }
+    .cards-beneficios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 650px) {
+    .planos-topo {
+        padding: 70px 5%;
+    }
+    .planos-topo h1 {
+        font-size: 40px;
+    }
+    .planos,
+    .beneficios-planos,
+    .planos-cta {
+        padding: 70px 5%;
+    }
+    .cards-beneficios {
+        grid-template-columns: 1fr;
+    }
+    .planos-cta h2 {
+        font-size: 34px;
+    }
+}
+/* ==============================
+   PÁGINA DE ASSINATURA
+============================== */
+.assinar-topo {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+.assinar-topo h1 {
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.assinar-topo h1 span {
+    color: #e3262e;
+}
+.assinar-topo > p:last-child {
+    color: #bdbdbd;
+}
+/* ÁREA DA ASSINATURA */
+.area-assinatura {
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
+    align-items: start;
+    background-color: #111111;
+}
+/* RESUMO DO PLANO */
+.resumo-plano {
+    padding: 35px;
+    background-color: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #e3262e;
+    position: sticky;
+    top: 30px;
+}
+.resumo-plano h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.preco-assinatura {
+    color: #e3262e;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+.preco-assinatura span {
+    color: #999999;
+    font-size: 14px;
+    font-weight: normal;
+}
+.resumo-plano ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+.resumo-plano li {
+    color: #cccccc;
+    padding: 10px 0;
+    border-bottom: 1px solid #292929;
+    font-size: 14px;
+}
+.trocar-plano {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.trocar-plano:hover {
+    color: #e3262e;
+}
+/* FORMULÁRIO */
+
+.formulario-assinatura {
+    padding: 40px;
+    background-color: #181818;
+    border: 1px solid #292929;
+}
+.formulario-assinatura h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+.formulario-assinatura form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+/* ==============================
+   PÁGINA DE PAGAMENTO
+============================== */
+.pagamento-topo {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+.pagamento-topo h1 {
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.pagamento-topo h1 span {
+    color: #e3262e;
+}
+.pagamento-topo > p:last-child {
+    color: #bdbdbd;
+}
+/* ÁREA DO PAGAMENTO */
+.area-pagamento {
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 70px;
+    align-items: start;
+    background-color: #111111;
+}
+/* RESUMO */
+.resumo-pagamento {
+    padding: 35px;
+    background-color: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #e3262e;
+}
+.resumo-pagamento h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.valor-pagamento {
+    color: #e3262e;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.valor-pagamento span {
+    color: #999999;
+    font-size: 14px;
+    font-weight: normal;
+}
+.resumo-pagamento > p:last-child {
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* CONTAINER */
+.pagamento-container {
+    padding: 40px;
+    background-color: #181818;
+    border: 1px solid #292929;
+}
+.pagamento-container h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+/* ==============================
+   OPÇÕES DE PAGAMENTO
+============================== */
+.opcoes-pagamento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.opcao-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: #101010;
+    color: #ffffff;
+    border: 1px solid #333333;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: 0.3s;
+}
+.opcao-pagamento:hover {
+    border-color: #e3262e;
+}
+.opcao-pagamento.selecionado {
+    border-color: #e3262e;
+    background-color: #211010;
+}
+.opcao-pagamento:first-child {
+    font-size: 25px;
+}
+.opcao-pagamento:last-child {
+    font-size: 25px;
+}
+.opcao-pagamento span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: #999999;
+}
+.opcao-pagamento strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+/* ==============================
+   FORMAS DE PAGAMENTO
+============================== */
+.forma-pagamento {
+    display: none;
+    padding-top: 10px;
+}
+.forma-pagamento.ativa {
+    display: block;
+}
+.forma-pagamento h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+.forma-pagamento > p:not(.aviso-pagamento) {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+/* AVISO */
+.aviso-pagamento {
+    padding: 14px;
+    margin-bottom: 25px;
+    background-color: #241d0d;
+    border-left: 3px solid #d6a72c;
+    color: #e6d8a9;
+    font-size: 13px;
+    line-height: 1.5;
+}
+/* ==============================
+   QR CODE
+============================== */
+.qr-code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    margin: 10px auto 20px;
+}
+.qr-falso {
+    width: 210px;
+    height: 210px;
+    padding: 15px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+/* Criando visual de QR Code */
+.qr-falso::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    background:
+        linear-gradient(90deg, #000 10px, transparent 10px) 0 0 / 25px 25px,
+        linear-gradient(#000 10px, transparent 10px) 0 0 / 25px 25px,
+        linear-gradient(90deg, transparent 12px, #000 12px 20px, transparent 20px) 10px 10px / 30px 30px;
+}
+.qr-falso::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    left: 15px;
+    top: 15px;
+    border: 9px solid #000;
+    box-shadow:
+        115px 0 0 -9px #fff,
+        115px 0 0 0 #000,
+        0 115px 0 -9px #fff,
+        0 115px 0 0 #000;
+}
+.qr-falso span {
+    display: none;
+}
+.codigo-pix {
+    text-align: center;
+    color: #777777;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+/* ==============================
+   MENSAGEM DE PAGAMENTO
+============================== */
+.mensagem-pagamento {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #102415;
+    border-left: 4px solid #36b957;
+    color: #d8ffe1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.mensagem-pagamento.ativa {
+    display: block;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+@media (max-width: 950px) {
+    .area-assinatura,
+    .area-pagamento {
+        grid-template-columns: 1fr;
+    }
+    .resumo-plano {
+        position: static;
+    }
+}
+@media (max-width: 650px) {
+    .assinar-topo,
+    .pagamento-topo {
+        padding: 70px 5%;
+    }
+    .assinar-topo h1,
+    .pagamento-topo h1 {
+        font-size: 40px;
+    }
+    .area-assinatura,
+    .area-pagamento {
+        padding: 70px 5%;
+    }
+    .formulario-assinatura,
+    .pagamento-container {
+        padding: 25px 20px;
+    }
+    .opcoes-pagamento {
+        grid-template-columns: 1fr;
+    }
+    .resumo-plano,
+    .resumo-pagamento {
+        padding: 25px;
+    }
+}
+/* ==============================
+   INSCRIÇÃO DO CURSO
+============================== */
+.inscricao-curso-topo {
+    padding: 100px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+
+.inscricao-curso-topo h1 {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    font-size: 55px;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.inscricao-curso-topo h1 span {
+    color: #e3262e;
+}
+.inscricao-curso-topo > p:last-child {
+    color: #aaa;
+}
+/* CONTEÚDO */
+.conteudo-inscricao {
+    background-color: #111111;
+}
+/* INTRODUÇÃO */
+.introducao-curso {
+    max-width: 900px;
+    margin: auto;
+    padding: 100px 7%;
+}
+
+.introducao-curso h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.introducao-curso p:not(.subtitulo) {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+/* INFORMAÇÕES */
+.informacoes-curso {
+    padding: 0 7% 100px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.info-curso {
+    padding: 30px 25px;
+    background-color: #181818;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+.info-curso:hover {
+    transform: translateY(-8px);
+    border-color: #e3262e;
+}
+.icone-curso {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.info-curso h3 {
+    margin-bottom: 12px;
+}
+.info-curso p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* CARREIRA */
+.carreira-curso {
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 80px;
+    background-color: #080808;
+    align-items: center;
+}
+.carreira-texto h2 {
+    max-width: 650px;
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+.carreira-texto p:not(.subtitulo) {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+.carreira-destaques {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.carreira-destaques div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-color: #151515;
+    border-left: 3px solid #e3262e;
+}
+.carreira-destaques strong {
+    color: #e3262e;
+    font-size: 22px;
+}
+.carreira-destaques span {
+    color: #ddd;
+    font-size: 14px;
+}
+/* APRENDIZADO */
+.aprendizado-curso {
+    padding: 100px 7%;
+    background-color: #111111;
+}
+.lista-aprendizado {
+    max-width: 900px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.item-aprendizado {
+    padding: 18px 20px;
+    background-color: #181818;
+    border: 1px solid #292929;
+    color: #ddd;
+    transition: 0.3s;
+}
+.item-aprendizado:hover {
+    border-color: #e3262e;
+    transform: translateX(5px);
+}
+.item-aprendizado span {
+    color: #e3262e;
+    font-weight: bold;
+    margin-right: 10px;
+}
+/* CONTINUAR */
+.continuar-inscricao {
+    padding: 110px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+}
+.continuar-inscricao h2 {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+.continuar-inscricao p:not(.subtitulo) {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+/* RESPONSIVIDADE */
+@media (max-width: 1000px) {
+    .informacoes-curso {
+        grid-template-columns: 1fr 1fr;
+    }
+    .carreira-curso {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 650px) {
+    .inscricao-curso-topo {
+        padding: 70px 5%;
+    }
+    .inscricao-curso-topo h1 {
+        font-size: 38px;
+    }
+    .introducao-curso {
+        padding: 70px 5%;
+    }
+    .introducao-curso h2 {
+        font-size: 34px;
+    }
+    .informacoes-curso {
+        padding: 0 5% 70px;
+        grid-template-columns: 1fr;
+    }
+    .carreira-curso {
+        padding: 70px 5%;
+    }
+    .carreira-texto h2 {
+        font-size: 34px;
+    }
+    .aprendizado-curso {
+        padding: 70px 5%;
+    }
+    .lista-aprendizado {
+        grid-template-columns: 1fr;
+    }
+    .continuar-inscricao {
+        padding: 80px 5%;
+    }
+    .continuar-inscricao h2 {
+        font-size: 34px;
+    }
+}
+/* ==============================
+   PAGAMENTO DO CURSO
+============================== */
+.pagamento-curso-topo {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid #252525;
+}
+.pagamento-curso-topo h1 {
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.pagamento-curso-topo h1 span {
+    color: #e3262e;
+}
+.pagamento-curso-topo > p:last-child {
+    color: #aaa;
+}
+.area-pagamento-curso {
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 70px;
+    align-items: start;
+    background-color: #111111;
+}
+
+.resumo-curso-pagamento {
+    padding: 35px;
+    background-color: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #e3262e;
+}
+resumo-curso-pagamento h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.valor-curso {
+    color: #e3262e;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+.resumo-curso-pagamento ul {
+    list-style: none;
+}
+.resumo-curso-pagamento li {
+    color: #ccc;
+    padding: 10px 0;
+    border-bottom: 1px solid #292929;
+    font-size: 14px;
+}
+
+.pagamento-curso-container {
+    padding: 40px;
+    background-color: #181818;
+    border: 1px solid #292929;
+}
+.pagamento-curso-container h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 950px) {
+    .area-pagamento-curso {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .pagamento-curso-topo {
+        padding: 70px 5%;
+    }
+    .pagamento-curso-topo h1 {
+        font-size: 40px;
+    }
+    .area-pagamento-curso {
+        padding: 70px 5%;
+    }
+    .pagamento-curso-container {
+        padding: 25px 20px;
+    }
+}
+/* =========================================================
+   APRIMORAMENTO NA DECORAÇÃO DA BARBEARIA
+========================================================= */
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e3262e;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff3039;
+}
+
+/* SELEÇÃO DE TEXTO */
+::selection {
+    background: #e3262e;
+    color: #ffffff;
+}
+
+/* TRANSIÇÃO GERAL */
+body {
+    overflow-x: hidden;
+}
+
+section {
+    position: relative;
+}
+
+/* =========================================================
+   CABEÇALHO PREMIUM
+========================================================= */
+
+.cabecalho {
+    background: rgba(5, 5, 5, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.logo-area img {
+    transition: 0.4s ease;
+}
+
+.logo-area img:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 10px rgba(227, 38, 46, 0.35));
+}
+
+.menu a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.menu a:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.botao {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    letter-spacing: 0.3px;
+}
+
+.botao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.22),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: 0.6s;
+}
+
+.botao:hover::before {
+    left: 140%;
+}
+
+.botao.vermelho {
+    box-shadow: 0 8px 25px rgba(227, 38, 46, 0.18);
+}
+
+.botao.vermelho:hover {
+    box-shadow: 0 12px 30px rgba(227, 38, 46, 0.35);
+}
+
+.botao.branco:hover {
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   TÍTULOS
+========================================================= */
+
+.titulo-secao h2,
+.sobre-texto h2,
+.informacoes-agendamento h2,
+.planos-cta h2,
+.continuar-inscricao h2 {
+    letter-spacing: -0.5px;
+}
+
+.subtitulo {
+    position: relative;
+    display: inline-block;
+}
+
+.subtitulo::before {
+    content: "";
+    display: inline-block;
+    width: 25px;
+    height: 2px;
+    background-color: #e3262e;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* =========================================================
+   IMAGENS
+========================================================= */
+
+.inicio-imagem,
+.sobre-imagem,
+.imagem-corte {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.inicio-imagem {
+    border: 1px solid #292929;
+}
+
+.sobre-imagem {
+    border: 1px solid #292929;
+}
+
+.inicio-imagem img,
+.sobre-imagem img,
+.imagem-corte img {
+    filter: brightness(0.92);
+}
+
+.inicio-imagem:hover img,
+.sobre-imagem:hover img,
+.card-corte:hover .imagem-corte img {
+    filter: brightness(1);
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card-servico,
+.card-corte,
+.card-plano,
+.card-beneficio,
+.info-curso,
+.item-aprendizado,
+.formulario-container,
+.formulario-assinatura,
+.pagamento-container,
+.pagamento-curso-container {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.card-servico,
+.card-corte,
+.card-plano,
+.card-beneficio,
+.info-curso,
+.item-aprendizado {
+    position: relative;
+}
+
+.card-servico::before,
+.card-corte::before,
+.card-plano::before,
+.card-beneficio::before,
+.info-curso::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #e3262e;
+    transition: width 0.4s ease;
+}
+
+.card-servico:hover::before,
+.card-corte:hover::before,
+.card-plano:hover::before,
+.card-beneficio:hover::before,
+.info-curso:hover::before {
+    width: 100%;
+}
+
+/* =========================================================
+   CARDS DE PLANOS
+========================================================= */
+
+.card-plano {
+    border-radius: 6px;
+}
+
+.destaque-plano {
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(227, 38, 46, 0.08);
+}
+
+.etiqueta {
+    box-shadow: 0 5px 18px rgba(227, 38, 46, 0.25);
+}
+
+/* =========================================================
+   AGENDAMENTO
+========================================================= */
+
+.dado {
+    transition: 0.3s ease;
+}
+
+.dado:hover {
+    transform: translateX(5px);
+    background-color: #1c1c1c;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.formulario-container,
+.formulario-assinatura,
+.pagamento-container,
+.pagamento-curso-container {
+    border-radius: 6px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    border-radius: 5px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    box-shadow: 0 0 0 3px rgba(227, 38, 46, 0.10);
+}
+
+/* =========================================================
+   PAGAMENTO
+========================================================= */
+
+.opcao-pagamento {
+    border-radius: 5px;
+}
+
+.opcao-pagamento.selecionado {
+    box-shadow: 0 8px 25px rgba(227, 38, 46, 0.10);
+}
+
+.qr-falso {
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 255, 255, 0.04);
+}
+
+/* =========================================================
+   INSCRIÇÃO DO CURSO
+========================================================= */
+
+.introducao-curso {
+    position: relative;
+}
+
+.carreira-destaques div {
+    transition: 0.3s ease;
+}
+
+.carreira-destaques div:hover {
+    transform: translateX(7px);
+    background-color: #1a1a1a;
+}
+
+.item-aprendizado {
+    border-radius: 5px;
+}
+
+.item-aprendizado:hover {
+    background-color: #1a1a1a;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.curso-cta,
+.planos-cta,
+.continuar-inscricao,
+.chamada-agendamento {
+    overflow: hidden;
+}
+
+.curso-cta::before,
+.planos-cta::before,
+.continuar-inscricao::before,
+.chamada-agendamento::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(227, 38, 46, 0.04);
+    border-radius: 50%;
+    top: -150px;
+    left: -100px;
+    filter: blur(30px);
+}
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.rodape {
+    position: relative;
+    overflow: hidden;
+}
+
+.rodape::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 7%;
+    width: 86%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e3262e,
+        transparent
+    );
+}
+
+.rodape-links a {
+    transition: 0.3s ease;
+}
+
+.rodape-links a:hover {
+    transform: translateX(4px);
+}
+
+/* =========================================================
+   ANIMAÇÃO SUAVE DE ENTRADA
+========================================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.inicio-texto,
+.pagina-topo,
+.agendamento-topo,
+.planos-topo,
+.assinar-topo,
+.pagamento-topo,
+.inscricao-curso-topo,
+.pagamento-curso-topo {
+    animation: aparecer 0.7s ease both;
+}
+
+/* =========================================================
+   CORREÇÃO
+========================================================= */
+
+.resumo-curso-pagamento h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   ACABAMENTO FINAL
+========================================================= */
+
+hr {
+    border: none;
+    border-top: 1px solid #292929;
+}
+
+strong {
+    color: #ffffff;
+}
+/* =========================================================
+   💈 GLOW PREMIUM - PÁGINA DE CURSO
+========================================================= */
+
+/* TOPO DO CURSO */
+.curso-topo {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 85% 50%,
+            rgba(227, 38, 46, 0.10),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #080808,
+            #111111
+        );
+}
+
+/* detalhe vermelho lateral */
+.curso-topo::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 180px;
+    left: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #e3262e;
+    box-shadow: 0 0 25px rgba(227, 38, 46, 0.25);
+}
+
+/* detalhe geométrico */
+.curso-topo::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    top: -100px;
+    border: 1px solid rgba(227, 38, 46, 0.18);
+    border-radius: 50%;
+}
+
+/* IMAGEM PRINCIPAL */
+.curso-topo-imagem {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #292929;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(227, 38, 46, 0.05);
+}
+
+.curso-topo-imagem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 55%,
+        rgba(227, 38, 46, 0.12)
+    );
+    pointer-events: none;
+}
+
+.curso-topo-imagem img {
+    transition: transform 0.7s ease;
+}
+
+.curso-topo-imagem:hover img {
+    transform: scale(1.04);
+}
+
+/* =========================================================
+   SOBRE O CURSO
+========================================================= */
+
+.sobre-curso {
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            #111111,
+            #0d0d0d
+        );
+}
+
+.sobre-curso::before {
+    content: "BARBEARIA";
+    position: absolute;
+    right: 5%;
+    bottom: 20px;
+    font-size: 90px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.015);
+    letter-spacing: 8px;
+    pointer-events: none;
+}
+
+.sobre-curso-imagem {
+    position: relative;
+    border: 1px solid #292929;
+    box-shadow: 15px 15px 0 rgba(227, 38, 46, 0.08);
+}
+
+.sobre-curso-imagem::before {
+    content: "";
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    left: -10px;
+    top: -10px;
+    border-left: 2px solid #e3262e;
+    border-top: 2px solid #e3262e;
+    z-index: 2;
+}
+
+.sobre-curso-texto {
+    position: relative;
+}
+
+/* =========================================================
+   CARDS DO CONTEÚDO
+========================================================= */
+
+.cards-aprendizado {
+    position: relative;
+}
+
+.card-aprendizado {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            145deg,
+            #181818,
+            #111111
+        );
+    border: 1px solid #292929;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.card-aprendizado:hover {
+    transform: translateY(-7px);
+    border-color: rgba(227, 38, 46, 0.65);
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35),
+        0 0 20px rgba(227, 38, 46, 0.05);
+}
+
+/* número */
+.card-aprendizado .numero {
+    color: #e3262e;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* linha decorativa */
+.card-aprendizado::after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 2px;
+    left: 25px;
+    bottom: 0;
+    background: #e3262e;
+    transition: width 0.35s ease;
+}
+
+.card-aprendizado:hover::after {
+    width: 90px;
+}
+
+/* =========================================================
+   BENEFÍCIOS
+========================================================= */
+
+.beneficios-curso {
+    position: relative;
+    background:
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(227, 38, 46, 0.06),
+            transparent 30%
+        ),
+        #080808;
+}
+
+.lista-beneficios {
+    position: relative;
+}
+
+.beneficio {
+    transition: 0.3s ease;
+}
+
+.beneficio:hover {
+    transform: translateX(6px);
+}
+
+.beneficio > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid #e3262e;
+    color: #e3262e;
+    border-radius: 50%;
+}
+
+/* =========================================================
+   CTA DO CURSO
+========================================================= */
+
+.curso-cta {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.92),
+            rgba(0, 0, 0, 0.92)
+        ),
+        url("barbearia.jpg");
+    background-size: cover;
+    background-position: center;
+    border-top: 1px solid #252525;
+}
+
+.curso-cta::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: -180px;
+    top: -200px;
+    border: 1px solid rgba(227, 38, 46, 0.18);
+    border-radius: 50%;
+}
+
+.curso-cta::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 3px;
+    background: #e3262e;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%);
+}
+
+.curso-cta h2,
+.curso-cta p,
+.curso-cta .botao {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   INSCRIÇÃO DO CURSO
+========================================================= */
+.inscricao-curso-topo {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(227, 38, 46, 0.08),
+            transparent 40%
+        ),
+        #0b0b0b;
+}
+.inscricao-curso-topo::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 3px;
+    background: #e3262e;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+@media (max-width: 650px) {
+    .curso-topo::before {
+        left: 5%;
+        height: 100px;
+    }
+    .curso-topo::after {
+        width: 180px;
+        height: 180px;
+    }
+    .sobre-curso::before {
+        font-size: 45px;
+    }
+
+    .sobre-curso-imagem {
+        box-shadow: 8px 8px 0 rgba(227, 38, 46, 0.08);
+    }
+}
+/* CORREÇÃO DO RISCO  */
+.botao::before,
+.botao::after {
+    display: none !important;
+}
+
+/* Mantém o efeito bonito dos botões */
+.botao.vermelho:hover {
+    box-shadow: 0 12px 30px rgba(227, 38, 46, 0.35);
+}
+/* =========================================================
+   CENTRALIZAÇÃO DOS CARDS DE CURSOS
+========================================================= */
+
+.card-aprendizado {
+    text-align: center;
+}
+
+.card-aprendizado .numero {
+    text-align: center;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.card-aprendizado h3 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.card-aprendizado p {
+    text-align: center;
+    color: #aaa;
+    line-height: 1.6;
+}
+/* =========================================================
+   CENTRALIZAR PARTE SUPERIOR DOS CURSOS
+========================================================= */
+
+.curso-topo {
+    text-align: center;
+}
+
+.curso-topo h1,
+.curso-topo h2,
+.curso-topo p {
+    text-align: center;
+}
+
+.curso-topo .subtitulo {
+    display: block;
+    text-align: center;
+}
+
+.curso-topo .botoes {
+    justify-content: center;
+}
+/* =========================================================
+   CENTRALIZAR TEXTO DO CURSO
+========================================================= */
+
+/* Parte de cima */
+.curso-topo {
+    text-align: center;
+}
+
+.curso-topo .subtitulo,
+.curso-topo h1,
+.curso-topo h2,
+.curso-topo p {
+    text-align: center;
+}
+
+.curso-topo .botoes {
+    justify-content: center;
+}
+
+/* SOBRE O CURSO */
+.sobre-curso-texto {
+    text-align: center;
+    margin: 0 auto;
+}
+
+.sobre-curso-texto .subtitulo {
+    display: block;
+    text-align: center;
+}
+
+.sobre-curso-texto h2 {
+    text-align: center;
+}
+
+.sobre-curso-texto p {
+    text-align: center;
+}
+
+/* Cards dos cursos */
+.card-aprendizado {
+    text-align: center;
+}
+
+.card-aprendizado .numero,
+.card-aprendizado h3,
+.card-aprendizado p {
+    text-align: center;
+}
